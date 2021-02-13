@@ -5,6 +5,9 @@ No worries, that can be fixed! But first, lets talk about how states work, so no
 # What are states exactly
 States are the smallest land entities in Hearts of Iron. They can be combined into provinces and then into nations. Each state has an unique code to keep track of what province they are part of, what terrain it has, and if some of the important buildings/cities are located there. This unique code is linked to an unique colour. The colour is defined as RGB colours in 8-bit (256 colour levels for each Red, Green and Blue, a total of nearly 17 million colours). So every state has his own colour; these might look like the other, but it can be that for example the Red is off by 1 level (which you cannot notice with the naked eye). But, even though you cannot see it, the computer very well can. So **it is important to ensure that every colour only exists once**!
 
+![Example of how provinces.bmp looks](https://i.imgur.com/V3ej2mc.png)
+_How the provinces map (provinces.bmp) looks like_
+
 # How do I ensure every colour is used only once?
 The map has been rendered by a computer, automatically dividing all the land and sea into small unique states. This means that a whole lot of colours are already in use! But luckily, there are two ways to deal with this.
 
@@ -23,4 +26,14 @@ Using the two previous methods, you can edit the map in a safe way.
 
 Now load in the map from the folder 'map' and then _provinces.bmp_. Open it in your favourite image editing program and get to work! When finished with your work, you can upload the map back again to the respitory. As the update title, put: "U- provinces map" and in the comment, mention which nations you have worked on. This way we can keep track of progress!
 
-Thank you for helping! For any questions, ask @Pjoot (or @TurtleAndRabbit / Mursland on Discord) . 
+# Tips!
+1. When editing maps, you can overlay other maps using transparent layers. However! Make sure that you get the colours from the right layer :)
+2. Make sure that states aren't too big or too small! The default sizes are pretty okay, so try too keep that.
+3. Double check for accidentality splitting states; when drawing new borders, you might have divided a state up. Make sure both parts have either different colours or annex one/both into neighbouring states.
+4. Very small islands can be annoying. If the island is less than 10ish pixels big, then it convenient to merge it with another island or a mainland province! You can have as many small islands as you want, but try making them share the same sea region (darker 'states'). Also make sure that one of the islands is at least 8 pixels big, even if it is artificially.
+
+
+Thank you for helping! For any questions, ask @Pjoot (or @TurtleAndRabbit / Mursland on Discord).
+
+Sources and more reading:
+*  https://hoi4.paradoxwikis.com/Map_modding#Height_map
