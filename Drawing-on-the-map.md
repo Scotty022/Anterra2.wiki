@@ -36,4 +36,4 @@ Now load in the map from the folder 'map' and then _provinces.bmp_. Open it in y
 Thank you for helping! For any questions, ask @Pjoot (or @TurtleAndRabbit / Mursland on Discord).
 
 Sources and more reading:
-*  https://hoi4.paradoxwikis.com/Map_modding#Height_map
+*  https://hoi4.paradoxwikis.com/Map_modding
