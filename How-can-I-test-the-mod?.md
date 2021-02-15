@@ -40,4 +40,4 @@ Regarding _what_ you can do in the NUDGE tool, I refer to other literature in no
 * https://www.youtube.com/watch?v=YbViu2xl--s
 * https://www.youtube.com/watch?v=RENWnf9sBco
 
-I also want to mention the [https://github.com/Scotty022/Anterra2/wiki/States-and-how-to-work-them](tutorial on states) from this wiki as well! 
+I also want to mention the [Tutorial on data of states](https://github.com/Scotty022/Anterra2/wiki/States-and-how-to-work-them) from this wiki as well! 
