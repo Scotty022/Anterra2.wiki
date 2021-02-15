@@ -31,8 +31,13 @@ After loading, you will come in the titlescreen with a warning that the game mig
 
 If the game does not boot up to the titlescreen, something went wrong! It might be that you have conflicted mods enabled, or that you did not enable the debug mode correctly. Advise on Discord for help.
 
-Regarding what you can do in the NUDGE tool, I refer to other literature in no particular order:
+# What does NUDGE do?
+Nudge can be used for editing certain files easier. I do want to mention that the functioning is a bit more complex in a Github setting than the usual. There will be a tutorial on that later.
+
+Regarding _what_ you can do in the NUDGE tool, I refer to other literature in no particular order:
 * https://hoi4.paradoxwikis.com/Modding
 * https://www.youtube.com/watch?v=0uBkW4aVqso (the video might be slightly outdated from 2017)
 * https://www.youtube.com/watch?v=YbViu2xl--s
 * https://www.youtube.com/watch?v=RENWnf9sBco
+
+I also want to mention the [https://github.com/Scotty022/Anterra2/wiki/States-and-how-to-work-them](tutorial on states) from this wiki as well! 
