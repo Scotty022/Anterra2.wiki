@@ -1,0 +1,102 @@
+_This page will discuss the basics of how a nation is implemented in the game. It will only contain the basics, and will be expanded later as the mod progresses._
+
+Nations in Hearts of Iron 4 are created by a large set of files. We shall go by them step by step:
+
+== The name and tag==
+The most important thing is the tag of a nation. The tag is a 3 letter capital abbreviation which is used to identify nations. Every nation has an unique tag. The tag can be whatever you want, but for sanities sake, just use the letters of the **base name**. The base name is what you commonly refer the nation to regardless of the time frame or government. From here you pick 3 letters that make sense to use. Some examples:
+
+* Mero-Curgovina --> MCU
+* Overlordship of Mursland --> Mursland --> MUR
+* United Provinces of Rovsnoska and Zaporizhia --> Rovsnoska and Zaporizhia --> RAZ 
+
+See what works best, as long as it is no duplicate of an existing tag.
+
+==Creating the base file==
+To make your nation, you need a trifecta of files: a historical file, a common file, and an edit to the country_tags file.
+
+===Historical file===
+Go to the folder "anterra2\history\countries\" and you will find a long list of various nations with tags in front of the names. Each of these files determines information like politics, research, leaders and national spirits. Right now, we are not going to dabble with that; if you accidentality break something now, that would be a shame.
+
+What you do is make a duplicate of any of the files and rename them in the format "TAG - Base Name.txt". That is all you have to do here for now :)
+
+===Common file===
+Go to the folder "anterra2\common\countries\" and you will find a long list of various nations without tags. These files determine only a few superficial things like some small aestics and the colour of the nation.
+
+What you do is duplicate one of the files and rename it to the common name of your nation. In the file, you can adjust the _color_ parameter. The colour can be given in either the format "rgb {100 22 54}" or "hsv { 0.1 0.5 1}", whatever suits you best. Don't forget to save!
+
+===The country_tags file===
+Lastly, we will have to modify a file to notify the game to read your files. Go to the folder "anterra2\common\country_tags\" and open the file "00_countries.txt". It will show a long list of various nations. Scroll to the bottom and type in your nation's tag, equal sign, and then the relative path to the common file you made in the previous step. It should look something like this:
+
+ DES = "countries/Destland.txt"
+ SER = "countries/Seratof.txt"
+ BOR = "countries/Borgosesia.txt"
+
+Safe the file. Now we have the basis of your nation, and continue to rendering it on the map!
+
+==Getting your nation on the map==
+Now that you have your base files, you can go and put your nation on the map. To do so, we have to complete 2 steps: which states belong to your nation, and what its name is.
+
+===Owning states===
+If you have followed the [states tutorial earlier](https://github.com/Scotty022/Anterra2/wiki/States-and-how-to-work-them), you should have some states laying around. Select the states you want, and open the file. The states file compromises of various factors, but at the very base it should look like this:
+
+ state={
+ 	id=57
+ 	name="STATE_57"
+ 	history={
+ 		owner = KOD
+ 		add_core_of = KOD
+ 	}
+ 	provinces={
+ 		847 898 2541 3824 7528 7597 7616 7623 7659 7716 
+ 	}
+ 	manpower=1100
+ 	buildings_max_level_factor=1.000
+ }
+
+We want to change the owner tag to the tag you made earlier. In case the file lacks the _owner_ variable, add the history variable inside the _state_ brackets. Do this with every state you own.
+
+We now can test whether everything went right. Save all your files, and [start up Hearts of Iron!](https://github.com/Scotty022/Anterra2/wiki/How-can-I-test-the-mod%3F) Once in the **Nudger-tool**, you should see the shape of your nation. If so, you can close the game. If not, or if the game crashes, mention it in the discord with everything you did, so we can help out.
+
+===Name===
+Now your land is on the map, we can give it a proper name. Go to the folder \anterra2\localisation\", where you should see a set of .yml files. Open "countries_l_english.yml" in your favourite text editor. You should see an super long list in the shape of:
+ QIN_neutrality_DEF:0 "Federal Republic of Qingcheng"
+ QIN_neutrality:0 "Qingcheng"
+ QIN_democratic:0 "Qingcheng"
+ QIN_communism:0 "Qingcheng"
+ QIN_fascism:0 "Qingcheng"
+ QIN_ADJ:0 "Qingchenese"
+ KOD_neutrality_DEF:0 "Republic of Kodeshia"
+ KOD_neutrality:0 "Kodeshia"
+ ...
+
+Scroll all the way to the bottom of the list. Here, you can add your nation's names. How does that work? Well, the game picks the names and adjectives of nations from here for rendering on the map, creating interfaces and displaying events. You will need at least 3 lines: the base, the definitive (DEF) and the adjective (ADJ). Example:
+
+ TIP_DEF:0 "Tiperyn"
+ TIP:0 "Tiperyn"
+ TIP_ADJ:0 "Tiperyn"
+
+Fill in your tags and names. If you want a different name when you are under a different government, you can add one of the 4 government to the name and fill in a different name. In case there is no specific name/adjective determined for a type of government, the game will fall back to the base names as defined above. Here are some examples:
+
+ MUR:0 "Mursland"
+ MUR_communism:0 "Mursian Commune"
+ MUR_neutrality_DEF:0 "the Overlordship of Mursland"
+ MUR_democratic_DEF:0 "the Union of Mursian Provinces"
+ MUR_communism_DEF:0 "the Commune of the Mursian Provinces"
+ MUR_fascism_DEF:0 "Palokist Mursland"
+ MUR_ADJ:0 "Mursian"
+The name on the map will always be "Mursland" with exception of when the communists are in power in which case it says "Mursian Commune". The display name for events varies for each government type. The adjective is always Mursian regardless government.
+
+ VRT_neutrality_DEF:0 "the Principality of Vrtgora"
+ VRT_neutrality:0 "Principality of Vrtgora"
+ VRT_democratic_DEF:0 "the Republic of Vrtgora"
+ VRT_democratic:0 "Republic of Vrtgora"
+ VRT_communism_DEF:0 "the Vrtgoran Peoples Union"
+ VRT_communism:0 "Vrtgoran Peoples Union"
+ VRT_fascism_DEF:0 "the Vrtgoran State"
+ VRT_fascism:0 "Vrtgoran State"
+ VRT_ADJ:0 "Vrtgoran"
+Vrtgora has more variation in names, having a custom name for every government. The madlad. Remember that if your state is small, your name will become very hard to read, so try to keep the base names not too long ;)
+
+Anyhow, if you save the file with your additions and start up the game again, your name should be displayed! If not, let it know on the discord so we can fix it!
+
+That is all for now; in the future, more information will appear here on what else you can do. But for now, we keep it at this. Baby steps y'know.
