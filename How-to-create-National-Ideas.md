@@ -19,7 +19,7 @@ Beside having the git and mod on your computer, you need the following files:
 
 In case you get lost/mess up, you can use the Mursland files for reference, or ask @turtleandrabbit on Discord.
 
-# Getting started 
+# Creating your first idea
 First, you need to determine what kind of 'idea' you want. This helps keeping the focus in check during work. Note that although the various Idea types differ in-game, they are coded very similar. For illustration purposes, lets say you want a national spirit (the big icons on your overview screen you start with or get via focuses). You will need to do the following things:
 
 ## Step 1: creating the base
@@ -77,3 +77,21 @@ This will make your country have the focus on the game start. Note that if you a
 
 You can now run the game (in debug mode) to check if everything works right. Go single player -> new game -> your nation -> start. If everything went right, you should now have a working focus. If not, notify @turtleandrabbit and he might be able to help.
 
+If everything worked, congrats! You did it!
+
+# Advisors, theorists and chiefs
+Now you have created your first national spirit, you can also learn how to make the other ideas. Its the same process except you now have to do it under a different category. For a few examples of default officers, I refer to the /common/ideas/zzz_generic.txt file.
+
+Note that if you are creating a duplicate of version of an idea that exists in zzz_generic.txt, you can "unsubscribe" the generic idea by adding 'tag = TAG' to the not allowed section. Example:
+
+	generic_communist_revolutionary = {
+		
+		allowed = {
+			NOT = { OR = { tag = MUR tag = VRT tag = SAM } }
+			NOT = {
+				has_available_idea_with_traits = { idea = communist_revolutionary limit = 1 }
+			}
+		}
+		...
+
+For more questions, ping @turtleandrabbit in the discord.
