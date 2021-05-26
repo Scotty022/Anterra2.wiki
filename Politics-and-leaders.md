@@ -3,29 +3,16 @@ This section will be about customizing politics and (potential) political leader
 # Ideologies
 In-game, there are 5 main-ideologies with each their own modifiers. They are set on a national level. Each ideology is split into sub-ideologies, which give some aesthetic flair to leaders (_note that sub ideologies do not (yet) give bonuses_). The following ideologies (and their sub ideologies) are currently in game:
 
-* democracy
-** conservatism
-** liberalism
-** socialism
-* communism
-** marxism
-** leninism
-** stalinism
-** anti_revisionism
-** anarchist_communism
-* fascism
-** gen_nazism (name will change)
-** fascism_ideology (a more general description of the ideology)
-** falangism
-** rexism
-* neutrality
-** despotism (= kingdom)
-** oligarchism
-** anarchism
-** moderatism
-** centrism
-* authdemocracy (a new ideology)
-** authoritarian_democracy
+* **democracy**
+* sub: conservatism, liberalism, socialism
+* **communism**
+* sub: marxism, leninism, stalinism, anti_revisionism, anarchist_communism
+* **fascism**
+* sub: gen_nazism (name will change), fascism_ideology (a more general description of the ideology), falangism, rexism
+* **neutrality**
+* sub: despotism (= kingdom), oligarchism, anarchism, moderatism, centrism
+* **authdemocracy**
+* sub: authoritarian_democracy
 
 # Setting a national ideology
 Go to your nation's history file (history/countries/TAG - name.txt). Here you can find the set_politics variable. Example:
