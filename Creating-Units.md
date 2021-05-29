@@ -79,7 +79,7 @@ Like the Unit Templates, naming units has a template that can be followed and mo
 
 _Naming Units Template_
 
-##ALV_CAV_01
+## ALV_CAV_01
 In this sample, ALV_CAV_01 is the ID I referred to earlier. It will be used in the division_names_group of the division template to identify what names will be used for the template. For your own templates, it should use your countries tag. 
 
 ## name
